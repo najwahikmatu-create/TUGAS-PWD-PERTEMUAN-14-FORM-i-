@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Form Nilai Angka Aesthetic</title>
+  <style>
+    /* Reset dan font */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ccc7d1 0%, #424a5f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      padding: 30px 40px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 25px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    form {
+      margin-bottom: 25px;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 12px 15px;
+      border: 2px solid #66a6ff;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3380ff;
+      box-shadow: 0 0 8px #3380ff;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border: none;
+      background: #3380ff;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background: #255bb5;
+    }
+
+    #hasilPengulangan {
+      background: #f4f9ff;
+      padding: 20px;
+      border-radius: 10px;
+      color: #444;
+      font-weight: 600;
+      font-size: 1.1rem;
+      min-height: 80px;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* Responsive */
+    @media(max-width: 500px) {
+      input[type="number"] {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      button {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Masukkan Nilai Angka</h2>
+    <form id="angkaForm">
+      <input 
+        type="number" 
+        id="nilaiAngka" 
+        name="nilaiAngka" 
+        placeholder="Contoh: 20" 
+        min="1"
+        required 
+      />
+      <button type="submit">Tampilkan</button>
+    </form>
+
+    <div id="hasilPengulangan" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('angkaForm');
+    const hasil = document.getElementById('hasilPengulangan');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nilai = parseInt(document.getElementById('nilaiAngka').value);
+      if (isNaN(nilai) || nilai < 1) {
+        hasil.textContent = "Masukkan angka yang valid lebih dari 0.";
+        return;
+      }
+
+      let output = "";
+      for (let i = 1; i <= nilai; i++) {
+        if (i % 15 === 0) {
+          output += "WEB";
+        } else if (i % 3 === 0) {
+          output += "TI";
+        } else if (i % 5 === 0) {
+          output += "Unindra";
+        } else {
+          output += i;
+        }
+        output += i !== nilai ? ", " : "";
+      }
+      hasil.textContent = output;
+    });
+  </script>
+
+</body>
+</html>
